@@ -70,22 +70,6 @@ There is no build step and no dependencies. The scripts are classic `<script>` f
 - **Final code:** `CW.SOLUTION` in `assets/js/state.js` (keep it in sync with the puzzles)
 - **Hints and objectives:** `CW.HINTS` and `CW.OBJECTIVES` in `assets/js/state.js`
 
-## Publish on GitHub Pages
-
-1. Create a new repository on GitHub and upload all of these files (keep the folder structure).
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then **Save**.
-4. After a minute the game is live at `https://<your-user>.github.io/<repository-name>/`.
-
----
-
-## Instrucciones rápidas (español)
-
-1. **Jugar en local:** abre `index.html` con doble clic en Chrome, Edge o Firefox.
-2. **Subir a GitHub:** crea un repositorio, sube todos los archivos respetando las carpetas (`assets/`, `docs/`) y activa **Settings → Pages → Deploy from a branch → main / (root)**.
-3. **Cambiar preguntas o respuestas:** edita `assets/js/puzzles.js` y, si cambias alguna pista, actualiza también `CW.SOLUTION` en `assets/js/state.js`.
-4. La voz del mensaje interceptado usa la voz sintética del navegador. Si no está disponible, el juego muestra la transcripción.
-
 ---
 
 ## Original project concept
