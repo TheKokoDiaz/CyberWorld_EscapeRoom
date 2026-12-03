@@ -3,43 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cyber World: Operation System Override — a synthwave point & click escape room to practice TOEFL skills.">
+    <meta name="theme-color" content="#12002b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Orbitron:wght@600;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/index.css">
 
-    <title>Cyber World</title>
+    <title>Cyber World — Operation: System Override</title>
 </head>
 <body>
     <header>
-        <h1 id="headerTitle">Welcome to Cyber World</h1>
+        <h1 id="headerTitle">CYBER<span>WORLD</span></h1>
+        <div class="hud">
+            <span class="room" id="roomName">—</span>
+            <span class="timer" title="Mission time">⏱ <b id="timer">00:00</b></span>
+        </div>
+        <nav class="tools">
+            <button id="btnHint" type="button" title="Get a hint">HINT</button>
+            <button id="btnNotes" type="button" title="Notes (N)">NOTES</button>
+            <button id="btnHelp" type="button" title="How to play">?</button>
+            <button id="btnEye" type="button" title="Show hotspots (H)">👁</button>
+            <button id="btnSound" type="button" title="Sound on/off">🔊</button>
+            <button id="btnReset" type="button" title="Reset mission">⟲</button>
+        </nav>
     </header>
 
-    <main class="introduction">
+    <main class="game">
+        <div class="screen-wrap">
+            <canvas id="screen" aria-label="Escape room scene. Click objects to interact."></canvas>
+            <div class="crt" aria-hidden="true"></div>
+            <div id="toasts"></div>
+        </div>
 
+        <section class="console">
+            <div id="dialog" class="dialog" aria-live="polite">
+                <span class="prompt">&gt;</span><span id="dialogText"></span>
+            </div>
+            <div id="inventory" class="inventory" aria-label="Inventory"></div>
+        </section>
     </main>
 
-    <section class="challenge1">
-
-    </section>
-
-    <section class="challenge2">
-
-    </section>
-
-    <section class="challenge3">
-
-    </section>
-
-    <section class="challenge4">
-
-    </section>
-
-    <section class="conclusion">
-
-    </section>
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="window">
+            <div class="titlebar">
+                <span id="modalTitle"></span>
+                <button id="modalClose" type="button" aria-label="Close">✕</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
 
     <footer>
         <p>Developed by Bryan Alexis, Brandon Rocha, Alejandro Sanchez, y Julio Vázquez.</p>
     </footer>
 
+    <script src="assets/js/draw.js"></script>
+    <script src="assets/js/state.js"></script>
+    <script src="assets/js/audio.js"></script>
+    <script src="assets/js/scenes.js"></script>
+    <script src="assets/js/puzzles.js"></script>
     <script src="assets/js/index.js"></script>
 </body>
 </html>

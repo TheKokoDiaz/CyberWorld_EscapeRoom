@@ -1,62 +1,105 @@
-# Project Concept: "Operation: System Override"
-**Setting:** The year is 2045. A "digital virus" has locked the university’s main server. Players are "Cyber-Security Analysts" who must navigate through different layers of the firewall (the four challenges) to reach the core and stop the virus.
+# CYBER WORLD — Operation: System Override
 
-### Platform Recommendations for a "Web Site" feel:
-1.  **Genially:** Excellent for interactive images where you click on buttons/objects to move to the next "room."
-2.  **Google Forms (Branching Logic):** Each challenge is a section. If they type the wrong answer, it sends them back to the start of that section with an "Access Denied" message.
-3.  **Twine:** If you want a text-based, narrative-heavy RPG style.
+A **point & click escape room** set in a synthwave world. Every scene is drawn in real time with **glowing neon lines** on an HTML canvas, like an 80s vector arcade. There are **no images, sprites or audio files**: the graphics are canvas strokes, the sound effects are synthesized with the Web Audio API, and the intercepted audio log is read by the browser's synthetic voice.
 
----
+The game practices **TOEFL skills** across four firewall layers (grammar, listening, reading and written expression).
 
-## The 4 Cyber Challenges (Mapping to TOEFL Skills)
-
-### Challenge 1: The Decryption Key (Grammar Detective)
-*   **Cyber Hook:** Players find a "corrupted" block of code. To decrypt it, they must identify and correct grammatical glitches.
-*   **Content:** Provide a paragraph about a futuristic city.
-    *   **Possessive/Pronoun Reference:** "The hackers entered *their* terminal... the system recognized *its* owner." (Players must fix incorrect pronouns).
-    *   **Adjectives & Adverbs / Linking Verbs:** "The server sounds *noisy*." vs "The server hums *loudly*." 
-*   **The Clue:** Once they correct the errors, the remaining letters/numbers form a **6-digit passkey**.
-
-### Challenge 2: The Surveillance Log (Listening Mystery)
-*   **Cyber Hook:** Players intercept an audio transmission from a security guard.
-*   **Content (Longman Skills 11 & 12):** 
-    *   Record yourself (or use a text-to-speech tool with a "robotic" filter) reading a script about a facility's security protocols.
-    *   **Question 1 (Topic):** "What is the main purpose of this audio log?"
-    *   **Question 2 (Order):** "In what order are the safety steps mentioned?"
-*   **The Clue:** The answer to the order question provides a **coordinate code** (e.g., "3-1-2-4").
-
-### Challenge 3: Data Mining (Find the Clue)
-*   **Cyber Hook:** Players access a "Technical Manual" for the server room’s hardware.
-*   **Content (Reading Skill 6 - Where Questions):** Provide a short, dense paragraph describing the layout of a high-tech data center.
-    *   *Example:* "The cooling units are located in the basement, while the primary servers are housed in Zone B."
-    *   **Questions:** "Where is the backup generator located?" and "Where can the technicians find the manual override switch?"
-*   **The Clue:** The specific locations (e.g., "Basement" or "Zone B") provide a **letter-based clue**.
-
-### Challenge 4: Patching the Code (Fix the Evidence)
-*   **Cyber Hook:** The final firewall is failing. Players must find and "patch" three bugs in the system’s source code (the sentences).
-*   **Content (Writing Skill 7 - Edit Written Expression):** Provide 3 sentences with clear TOEFL-style errors (e.g., subject-verb agreement, incorrect word form, or preposition errors).
-    *   *Example:* "The systems has been running for three days straight." $\rightarrow$ Change 'has' to 'have'.
-*   **The Clue:** Each corrected sentence reveals one final **symbol**.
+> **Play it:** open `index.html` in any modern browser, or publish the repository with GitHub Pages (see below).
 
 ---
 
-## Final Code & Conclusion
-Once the players have all four clues:
-1.  **Passkey** (Challenge 1)
-2.  **Coordinate** (Challenge 2)
-3.  **Location Name** (Challenge 3)
-4.  **Symbol** (Challenge 4)
+## Story
 
-They enter these into a final "Admin Terminal" (a final input box). If correct, the screen flashes green: **"SYSTEM RESTORED. ACCESS GRANTED."**
+**Year 2045.** At midnight, a digital virus called **NULLWORM** locked Neo-Valley University's main server and sealed every door in the building. You are a **Cyber-Security Analyst** trapped inside. Break through the four layers of the firewall, collect four clues and enter them in the **Admin Terminal** at the Core to restore the system.
+
+## How to play
+
+| Action | How |
+|---|---|
+| Inspect / interact | Click objects in the scene |
+| Use an item | Click the item in the inventory, then click where you want to use it |
+| Notes (objective + clues) | `NOTES` button or the **N** key |
+| Hints (progressive) | `HINT` button (they count in your final rank) |
+| Show every hotspot | 👁 button or the **H** key |
+| Close a window | ✕ or **Esc** |
+
+Progress is **saved automatically** in the browser (localStorage). The ⟲ button erases it.
+
+## The rooms
+
+```
+                 ┌──────── FIREWALL LOBBY ────────┐
+   L1 DECRYPT    L2 COMMS     CORE     L3 ARCHIVE    L4 PATCH
+   (open)        blue card    chip     green card    red card
+```
+
+| Layer | Room | TOEFL skill | Clue |
+|---|---|---|---|
+| L1 | Decryption Lab | Grammar: possessives, pronoun reference, adjectives vs. adverbs, linking verbs | 6-digit **passkey** |
+| L2 | Comms Room | Listening: topic question + order question | **coordinate** code |
+| L3 | Data Archive | Reading: *where* questions (locate information) | **location** name |
+| L4 | Patch Bay | Writing: edit written expression (agreement, word form, prepositions) | 3 **symbols** |
+| — | The Core | Admin Terminal: enter the four clues | `SYSTEM RESTORED. ACCESS GRANTED.` |
+
+The rooms are chained like a real escape room: each solved challenge gives you the item that opens the next door, and some clues are reused to open lockers and cabinets.
+
+Teachers can find every answer with its explanation in [`docs/ANSWER_KEY.md`](docs/ANSWER_KEY.md).
+
+## Project structure
+
+```
+index.html              Page layout: HUD, canvas, dialog, inventory, modal
+assets/css/index.css    Synthwave / CRT styles for the interface
+assets/js/draw.js       Neon vector toolkit (lines, perspective rooms, sun, grid, mountains)
+assets/js/state.js      Game state, items, save system, objectives and hints
+assets/js/audio.js      Synthesized sound effects + robotic voice (Web Speech API)
+assets/js/scenes.js     Every room: drawing + clickable hotspots
+assets/js/puzzles.js    The four TOEFL challenges, keypads and the final terminal
+assets/js/index.js      Engine: render loop, input, transitions, HUD
+docs/ANSWER_KEY.md      Solutions and grammar explanations
+```
+
+There is no build step and no dependencies. The scripts are classic `<script>` files, so the game also works by double-clicking `index.html` (no server needed).
+
+### Editing the content
+
+- **Grammar paragraph (L1):** `P1` in `assets/js/puzzles.js`
+- **Audio script and questions (L2):** `LOG`, `STEPS`, `ORDER`, `Q1`
+- **Technical manual (L3):** `MANUAL`, `P3Q`
+- **Code sentences (L4):** `P4`
+- **Final code:** `CW.SOLUTION` in `assets/js/state.js` (keep it in sync with the puzzles)
+- **Hints and objectives:** `CW.HINTS` and `CW.OBJECTIVES` in `assets/js/state.js`
+
+## Publish on GitHub Pages
+
+1. Create a new repository on GitHub and upload all of these files (keep the folder structure).
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then **Save**.
+4. After a minute the game is live at `https://<your-user>.github.io/<repository-name>/`.
 
 ---
 
-## Preparation Checklist for your Team:
-*   **The Story:** Write a 1-paragraph intro about the "Cyber-World" to set the mood for the players.
-*   **Audio Recording:** Ensure Challenge 2 is recorded clearly (use a phone app, but try to mask it with a bit of digital "noise" to fit the theme).
-*   **Answer Key:** Create a document that explains *why* an answer is correct (e.g., *"In Question 1, 'loudly' is an adverb describing the verb 'hum'..."*). This fulfills the "brief explanations" requirement.
-*   **Visuals:** Use neon colors, pixel art, or "matrix" style visuals for your website/presentation to sell the cyber-world theme.
+## Instrucciones rápidas (español)
 
-### Scoring Strategy (based on your rubric):
-*   To get the **30 points for Content Accuracy**, ensure your Grammar questions specifically target those 4 categories mentioned in the prompt.
-*   To get the **20 points for Creativity**, lean heavily into the "Cyber" aesthetic—use tech-related vocabulary (e.g., *firewall, decrypt, breach, protocol*).
+1. **Jugar en local:** abre `index.html` con doble clic en Chrome, Edge o Firefox.
+2. **Subir a GitHub:** crea un repositorio, sube todos los archivos respetando las carpetas (`assets/`, `docs/`) y activa **Settings → Pages → Deploy from a branch → main / (root)**.
+3. **Cambiar preguntas o respuestas:** edita `assets/js/puzzles.js` y, si cambias alguna pista, actualiza también `CW.SOLUTION` en `assets/js/state.js`.
+4. La voz del mensaje interceptado usa la voz sintética del navegador. Si no está disponible, el juego muestra la transcripción.
+
+---
+
+## Original project concept
+
+The game implements the original rubric-based concept:
+
+- **Challenge 1, The Decryption Key (Grammar Detective):** correct the "glitches" in a paragraph about a futuristic city. The fixed words release a **6-digit passkey**.
+- **Challenge 2, The Surveillance Log (Listening Mystery):** an intercepted security-guard transmission with a robotic voice. A topic question and an order question give a **coordinate code** (3-1-2-4).
+- **Challenge 3, Data Mining (Find the Clue):** a dense technical manual about the data center layout. The *where* questions reveal a **location**.
+- **Challenge 4, Patching the Code (Fix the Evidence):** three sentences with TOEFL-style errors. Each patched sentence reveals a **symbol**.
+- **Final:** the four clues are entered in the **Admin Terminal**. The screen flashes green: **"SYSTEM RESTORED. ACCESS GRANTED."**
+
+Every answer shows a short explanation in-game (for example: *"'loudly' is an adverb describing the verb 'hums'"*), which covers the "brief explanations" requirement. The cyber vocabulary (*firewall, decrypt, breach, protocol, patch, override*) and the neon visual style cover the creativity criterion.
+
+---
+
+Developed by Bryan Alexis, Brandon Rocha, Alejandro Sanchez, y Julio Vázquez.
